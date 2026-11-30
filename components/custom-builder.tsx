@@ -23,13 +23,14 @@ function selections(loadout: Loadout | null, generatedAt: string): Selection[] {
   return loadout?.parts.map(part => ({ ...part, generatedAt })) ?? []
 }
 
-export function CustomBuilder({ initialBudget, initialPick, generatedAt, initialNotice }: {
-  initialBudget: number; initialPick: Loadout | null; generatedAt: string; initialNotice: string
+export function CustomBuilder({ initialBudget, initialPick, generatedAt, initialNotice, initialSuggestedBudget = null }: {
+  initialBudget: number; initialPick: Loadout | null; generatedAt: string; initialNotice: string; initialSuggestedBudget?: number | null
 }) {
   const [budget, setBudget] = useState(String(initialBudget))
   const [parts, setParts] = useState(() => selections(initialPick, generatedAt))
   const [picker, setPicker] = useState<CoreSlot | null>(null)
   const [notice, setNotice] = useState(initialNotice)
+  const [suggestedBudget, setSuggestedBudget] = useState(initialSuggestedBudget)
   const [busy, setBusy] = useState(false)
   const [now, setNow] = useState(Date.now)
   useEffect(() => {
@@ -62,11 +63,15 @@ export function CustomBuilder({ initialBudget, initialPick, generatedAt, initial
     if (busy) return
     setBudget(String(amount))
     setNotice("")
+    setSuggestedBudget(null)
     setBusy(true)
     setPicker(null)
     try {
       const result = await suggestBuild(amount)
-      if (!result.picked) setNotice(parts.length ? result.error + " Your current parts are still selected." : result.error)
+      if (!result.picked) {
+        setNotice(parts.length ? result.error + " Your current parts are still selected." : result.error)
+        setSuggestedBudget("suggestedBudget" in result ? result.suggestedBudget ?? null : null)
+      }
       else {
         setParts(selections(result.picked, result.generatedAt))
         setNotice("")
@@ -88,10 +93,11 @@ export function CustomBuilder({ initialBudget, initialPick, generatedAt, initial
     }}>
       <label htmlFor="pc-budget">Your budget</label>
       <div className="budget-field"><span>AED</span><input id="pc-budget" aria-label="Your total budget (AED)" type="number" inputMode="numeric" min="1" step="1" required disabled={busy} value={budget}
-        onChange={e => { setBudget(e.target.value); setNotice("") }} /></div>
+        onChange={e => { setBudget(e.target.value); setNotice(""); setSuggestedBudget(null) }} /></div>
       <button className="btn btn-primary studio-suggest" disabled={busy || !validBudget}>{busy ? "Finding parts…" : "Generate build"}</button>
     </form>
-    {notice && <p className="studio-notice" role="status">{notice}</p>}
+    {notice && <p className="studio-notice" role="status">{notice}
+      {suggestedBudget && <> <button type="button" className="studio-notice-action" disabled={busy} onClick={() => void autoPick(suggestedBudget)}>Use {formatAed(suggestedBudget * 100)}</button></>}</p>}
     <div className="studio-layout">
       <section className="studio-components">
         <header><h2>Components</h2><span>{parts.length} selected</span></header>

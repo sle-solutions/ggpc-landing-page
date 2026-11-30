@@ -64,6 +64,9 @@
 .studio .studio-order { margin-top:18px; }
 .studio-secondary { color:var(--ink); font-size:14px; }
 .studio-notice { margin-bottom:14px; color:var(--amber); }
+.studio-notice-action { margin-left:6px; padding:0; border:0; background:none; color:#fff; font:inherit; font-weight:700; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+.studio-notice-action:hover:not(:disabled) { color:var(--amber); }
+.studio-notice-action:disabled { opacity:.6; cursor:default; }
 .studio .order-disclosure { color:var(--muted); margin:0; font-size:13px; }
 .studio .builder-bar { color:#fff; }
 .studio-picker { color:var(--ink); background:var(--panel); margin:auto; width:min(530px,calc(100vw - 32px)); max-height:min(78dvh,730px); border:0; padding:0; border:1px solid var(--line-hi); border-top:3px solid var(--red); box-shadow:0 18px 85px #0005; overscroll-behavior:contain; }

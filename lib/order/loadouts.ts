@@ -1,4 +1,5 @@
 import { encodeBuildCode } from "./build-code"
+import { formatAed } from "./format"
 import { ORDER } from "./config"
 import { laneAServiceFils } from "./pricing"
 import { apiBase } from "./quote"
@@ -30,13 +31,29 @@ export interface LoadoutPart {
   alternates: Array<{ retailer: RetailerId; retailerSku: string }>
 }
 export interface Loadout { budget: number; partsTotal: number; gpu: string; cpu: string; fit: "ok" | "warning"; notes: string[]; parts: LoadoutPart[] }
-export type LoadoutResult = Loadout | { budget: number; error: "nothing_fits" }
+// minBudget: the smallest parts budget the API found a complete build for, when one exists.
+export type LoadoutResult = Loadout | { budget: number; error: "nothing_fits"; minBudget?: number }
 export type LoadoutsResult = { generatedAt: string; loadouts: LoadoutResult[] } | { error: "api_down" | "not_live" }
 
 // Largest parts total whose all-in price (parts + service lines) stays within the budget.
 export function partsCapAed(budgetAed: number): number {
   const fixed = (ORDER.buildFeeFils + ORDER.protectionFeeFils) / 100
   return Math.floor((budgetAed - fixed) / (1 + ORDER.sourcingFeeRate))
+}
+
+// Smallest whole-AED all-in budget whose parts cap reaches the given parts budget.
+export function allInBudgetFor(partsBudgetAed: number): number {
+  let budget = Math.ceil(allInFils(partsBudgetAed).totalFils / 100)
+  while (partsCapAed(budget) < partsBudgetAed) budget++
+  while (partsCapAed(budget - 1) >= partsBudgetAed) budget--
+  return budget
+}
+
+// What to tell a visitor when nothing fits, plus the all-in budget to offer instead (if the API found one).
+export function nothingFitsNotice(minBudget: number | undefined): { text: string; budgetAed: number | null } {
+  if (minBudget === undefined) return { text: "No complete suggestion fits this budget. Choose parts individually or adjust your budget.", budgetAed: null }
+  const budgetAed = allInBudgetFor(minBudget)
+  return { text: `No complete build fits this budget right now. The cheapest one we can find needs ${formatAed(budgetAed * 100)} all-in.`, budgetAed }
 }
 
 export function allInFils(partsTotalAed: number): { partsFils: number; sourcingFils: number; buildFils: number; protectionFils: number; totalFils: number } {
@@ -65,7 +82,10 @@ export async function fetchLoadouts(allInBudgets: readonly number[] = LOADOUT_TI
 function isLoadoutResult(x: unknown): x is LoadoutResult {
   const l = x as Loadout
   if (!l || typeof l.budget !== "number") return false
-  if ((x as { error?: unknown }).error === "nothing_fits") return true
+  if ((x as { error?: unknown }).error === "nothing_fits") {
+    const min = (x as { minBudget?: unknown }).minBudget
+    return min === undefined || (typeof min === "number" && Number.isSafeInteger(min) && min > l.budget)
+  }
   return typeof l.partsTotal === "number" && Array.isArray(l.parts) && l.parts.every(p =>
     p && typeof p.slot === "string" && typeof p.price === "number" && Number.isFinite(p.ageSeconds) && p.ageSeconds >= 0 && (RETAILER_IDS as readonly string[]).includes(p.retailer) && typeof p.retailerSku === "string" && Array.isArray(p.alternates))
 }
