@@ -1,7 +1,7 @@
 "use server"
 
 import { searchParts, type CoreSlot } from "@/lib/order/builder-catalog"
-import { fetchLoadouts, partsCapAed } from "@/lib/order/loadouts"
+import { fetchLoadouts, nothingFitsNotice, partsCapAed } from "@/lib/order/loadouts"
 
 export async function findParts(slot: CoreSlot, query: string, offset: number) {
   try { return await searchParts(slot, query, offset) }
@@ -14,6 +14,9 @@ export async function suggestBuild(budget: number) {
   const result = await fetchLoadouts([budget])
   if ("error" in result) return { error: "Could not load price observations. Try again." } as const
   const picked = result.loadouts[0]
-  if ("error" in picked) return { error: "No complete suggestion fits this budget. Choose parts individually or adjust your budget." } as const
+  if ("error" in picked) {
+    const notice = nothingFitsNotice(picked.minBudget)
+    return { error: notice.text, suggestedBudget: notice.budgetAed } as const
+  }
   return { picked, generatedAt: result.generatedAt }
 }

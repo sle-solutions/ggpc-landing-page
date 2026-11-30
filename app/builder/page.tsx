@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { CustomBuilder } from "@/components/custom-builder"
-import { DEFAULT_TIER, LOADOUT_TIERS, fetchLoadouts } from "@/lib/order/loadouts"
+import { DEFAULT_TIER, LOADOUT_TIERS, fetchLoadouts, nothingFitsNotice } from "@/lib/order/loadouts"
 import { WhiteFridayBuilderPromo } from "@/components/white-friday-campaign"
 import { allowWhiteFridayPreview } from "@/lib/campaign/white-friday"
 
@@ -45,6 +45,7 @@ export default async function BuilderPage({ searchParams }: { searchParams: Prom
   const tier = LOADOUT_TIERS.find(t => t.id === sp.tier) ?? LOADOUT_TIERS.find(t => t.id === DEFAULT_TIER)!
   const result = await fetchLoadouts()
   const pick = "loadouts" in result ? result.loadouts[LOADOUT_TIERS.indexOf(tier)] : null
+  const missed = pick && "error" in pick ? nothingFitsNotice(pick.minBudget) : null
   return <>
     <Navbar />
     <main id="main-content" className="order builder studio">
@@ -58,8 +59,8 @@ export default async function BuilderPage({ searchParams }: { searchParams: Prom
         <CustomBuilder key={tier.id} initialBudget={tier.budgetAed}
           initialPick={pick && !("error" in pick) ? pick : null}
           generatedAt={"generatedAt" in result ? result.generatedAt : new Date().toISOString()}
-          initialNotice={"error" in result ? "We cannot load price observations right now. Try again later." :
-            pick && "error" in pick ? "No complete suggestion fits this budget. You can still choose individual parts." : ""} />
+          initialNotice={"error" in result ? "We cannot load price observations right now. Try again later." : missed?.text ?? ""}
+          initialSuggestedBudget={missed?.budgetAed ?? null} />
         <p className="order-disclosure">UAE store prices. Final prices and stock are confirmed with your quote.</p>
       </div>
     </main>
