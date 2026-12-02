@@ -21,7 +21,7 @@ const jsonLd = {
       headline,
       description: "A plain English guide to gaming PC costs in the UAE: build vs buy vs custom builder, budgets in AED, finding cheaper parts and how long a first build takes.",
       datePublished: "2026-10-23",
-      dateModified: "2026-10-23",
+      dateModified: "2026-12-02",
       inLanguage: "en-AE",
       author: { "@type": "Person", name: "Ali Lari" },
       publisher: { "@id": `${site}/#organization` },
@@ -62,7 +62,7 @@ export default function PcBuildCostUae() {
       crumbs={[{ label: "Home", href: "/" }, { label: "Guides", href: "/guides" }, { label: headline }]}
       title="Set a realistic PC budget"
       sprite="cpu"
-      meta={<>By Ali Lari, founder of GG PC <span aria-hidden="true">/</span> Updated <time dateTime="2026-10-23">23 October 2026</time></>}
+      meta={<>By Ali Lari, founder of GG PC <span aria-hidden="true">/</span> Updated <time dateTime="2026-12-02">2 December 2026</time></>}
       lede={<p className="guide-lede">Set your own AED budget in the GG PC builder. Compare the total for your chosen parts as a DIY build, a workshop build or a ready-made PC, including delivery and service fees.</p>}
       toc={toc}
     >
@@ -92,6 +92,7 @@ export default function PcBuildCostUae() {
 
       <GuideSection id="cheaper-parts" marker="4" title="How to find cheaper PC parts?">
         <p>Compare the same part at several UAE stores, and compare final prices with 5% VAT included. Then check the seller and the warranty, since a very low price from an unknown seller can cost more later. Prices change, so the cheapest store can differ by part and by week. A price comparison tool saves the store hopping.</p>
+        <p><strong>Where can you get the cheapest PC parts in the UAE?</strong> No single store is always the cheapest. The lowest price moves between stores by part and by week, so compare the exact model each time you buy. GG PC reads listings from five UAE stores: Amazon.ae, noon, Microless, Gear-Up and GCC Gamers. That is the list GG PC supports, not every seller in the UAE, so check any other shop you trust the same way.</p>
         <ul className="guide-bullets">
           <li>Use the exact model name or number, so you compare like with like.</li>
           <li>Check whether the warranty is local or international.</li>
