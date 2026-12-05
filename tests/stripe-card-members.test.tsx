@@ -205,7 +205,7 @@ test("receipt paths are excluded at analytics mount and beforeSend without chang
   const beforeSend = (event: { url: string }) => allowPublicPageAnalytics(event.url) ? event : null
   assert(beforeSend({ url: "https://www.ggpc.app/builder" })); assert.equal(beforeSend({ url: "https://www.ggpc.app/build/1.x/done?session_id=cs_test_private" }), null)
   const sender = readFileSync(new URL("../components/public-analytics.tsx", import.meta.url), "utf8")
-  assert.match(sender, /privateReceiptPath\(path\)\s*\? null/); assert.match(sender, /allowPublicPageAnalytics\(event.url\)/)
+  assert.match(sender, /privateReceiptPath\(path\)(\s*\|\|\s*privateAlertPath\(path\))?\s*\? null/); assert.match(sender, /allowPublicPageAnalytics\(event.url\)/)
   const config = (await import("../next.config.mjs")).default, headers = await config.headers() as Array<{ source: string; headers: Array<{ key: string; value: string }> }>, receipt = headers.find(row => row.source === "/build/:code/done")!
   assert.match(receipt.headers.find(row => row.key === "Cache-Control")!.value, /no-store/); assert.equal(receipt.headers.find(row => row.key === "Referrer-Policy")!.value, "no-referrer")
 })
