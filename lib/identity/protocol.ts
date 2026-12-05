@@ -21,10 +21,14 @@ export function privateReceiptPath(path: string) {
   if (receipt.test(path)) return true
   try { return receipt.test(decodeURIComponent(path)) } catch { return false }
 }
+// Alert confirm and unsubscribe links carry a signed token in the query string.
+export function privateAlertPath(path: string) {
+  return path === "/alerts" || path.startsWith("/alerts/")
+}
 export function allowPublicPageAnalytics(url: string) {
   try {
     const path = new URL(url, "https://www.ggpc.app").pathname
-    return !privateIdentityPath(path) && !privateReceiptPath(path)
+    return !privateIdentityPath(path) && !privateReceiptPath(path) && !privateAlertPath(path)
   } catch {
     return false
   }
