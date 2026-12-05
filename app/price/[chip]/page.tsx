@@ -9,6 +9,7 @@ import { apiBase } from "@/lib/order/quote"
 import { aed, ChipList, OfferTable, PriceChart, shortDate, unit, verdictText } from "@/components/price-page"
 import { RETAILER_NAMES } from "@/lib/order/types"
 import { cheapestPerStore, chipPath, dubaiDay, fetchChip, fetchHistory, slugFromParam, summarize, verdict } from "@/lib/prices/catalog"
+import { storeLinkAttrs } from "@/lib/analytics/store-click"
 
 const site = "https://www.ggpc.app"
 
@@ -97,7 +98,7 @@ export default async function ChipPricePage({ params }: { params: Promise<{ chip
           <p>{call.line}</p>
         </div>
         <div className="price-hero-actions">
-          <a className="btn btn-primary" href={best.url} target="_blank" rel="nofollow noopener noreferrer">View at {RETAILER_NAMES[best.retailer]}<Glyph name="arrowUpRight" size={16} /></a>
+          <a className="btn btn-primary" {...storeLinkAttrs(best.retailer)} href={best.url} target="_blank" rel="nofollow noopener noreferrer">View at {RETAILER_NAMES[best.retailer]}<Glyph name="arrowUpRight" size={16} /></a>
           <Link className="btn btn-ghost" href="/builder">Build a PC around it<Glyph name="arrowRight" size={16} /></Link>
         </div>
       </section>

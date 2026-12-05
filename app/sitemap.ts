@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next"
 import { chipPath, fetchAllChips } from "@/lib/prices/catalog"
+import { BUDGET_PAGES, budgetPath } from "@/lib/gaming-pc/budgets"
 
 export const revalidate = 3600
 
@@ -13,6 +14,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     { url: "https://www.ggpc.app/price", lastModified: now, changeFrequency: "daily", priority: 0.9 },
     ...prices,
+    { url: "https://www.ggpc.app/gaming-pc", lastModified: now, changeFrequency: "daily", priority: 0.9 },
+    ...BUDGET_PAGES.map(b => ({ url: `https://www.ggpc.app${budgetPath(b)}`, lastModified: now, changeFrequency: "daily" as const, priority: 0.8 })),
     { url: "https://www.ggpc.app", lastModified, changeFrequency: "weekly", priority: 1 },
     { url: "https://www.ggpc.app/builder", lastModified, changeFrequency: "daily", priority: 0.9 },
     { url: "https://www.ggpc.app/pc-compatibility-checker", lastModified: new Date("2026-11-27"), changeFrequency: "monthly", priority: 0.9 },

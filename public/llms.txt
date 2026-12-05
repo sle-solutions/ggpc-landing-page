@@ -13,6 +13,7 @@
 
 ## Live UAE prices
 - [GPU and CPU prices in UAE today](https://www.ggpc.app/price): live cheapest in-stock prices per graphics card and processor across Amazon.ae, noon, Microless, Gear-Up and GCC Gamers, with price history and per-store comparison. Pages follow https://www.ggpc.app/price/<chip>-uae, for example https://www.ggpc.app/price/rtx-5070-uae. Only prices seen in the last 7 days are shown.
+- [Gaming PC by budget in the UAE](https://www.ggpc.app/gaming-pc): one complete, compatibility-checked build per all-in budget from AED 4,500 to AED 15,000, picked hourly from live prices at five UAE stores. Pages follow https://www.ggpc.app/gaming-pc/<budget>-aed, for example https://www.ggpc.app/gaming-pc/6000-aed.
 
 ## Guides
 - [PC building guides for the UAE](https://www.ggpc.app/guides): index of GG PC guides for UAE builders

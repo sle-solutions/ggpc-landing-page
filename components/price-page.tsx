@@ -4,6 +4,7 @@ import { Glyph } from "@/components/pixel"
 import { formatAed, seenAgo } from "@/lib/order/format"
 import { RETAILER_NAMES } from "@/lib/order/types"
 import { chipPath, type ChipSummary, type DailyLow, type Offer, type Verdict } from "@/lib/prices/catalog"
+import { storeLinkAttrs } from "@/lib/analytics/store-click"
 
 export const aed = (amount: number) => formatAed(Math.round(amount * 100))
 
@@ -61,7 +62,7 @@ export function OfferTable({ offers, now }: { offers: Offer[]; now: number }) {
               <td className="price-offer-name">{o.name}<span className="price-offer-meta">{o.inStock ? ageOf(o, now) : "Out of stock"}</span></td>
               <td className="price-offer-store"><RetailerMark retailer={o.retailer} /><span>{RETAILER_NAMES[o.retailer]}</span></td>
               <td className="price-offer-price">{aed(o.price)}</td>
-              <td><a className="text-link" href={o.url} target="_blank" rel="nofollow noopener noreferrer" aria-label={`View ${o.name} at ${RETAILER_NAMES[o.retailer]}`}>View<Glyph name="arrowUpRight" size={16} /></a></td>
+              <td><a className="text-link" {...storeLinkAttrs(o.retailer)} href={o.url} target="_blank" rel="nofollow noopener noreferrer" aria-label={`View ${o.name} at ${RETAILER_NAMES[o.retailer]}`}>View<Glyph name="arrowUpRight" size={16} /></a></td>
             </tr>
           ))}
         </tbody>

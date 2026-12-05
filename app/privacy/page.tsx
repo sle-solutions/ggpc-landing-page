@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function Privacy() {
   return (
-    <DocPage title="Privacy policy" updated="December 5, 2026" sections={[
+    <DocPage title="Privacy policy" updated="December 6, 2026" sections={[
       { id: "what-we-collect", label: "What we collect" },
       { id: "orders", label: "Orders" },
       { id: "the-gg-pc-chrome-extension", label: "The GG PC Chrome extension" },
@@ -25,7 +25,7 @@ export default function Privacy() {
         <li><strong>Your email address</strong>, from earlier waitlist signups.</li>
         <li><strong>Your build quest answers</strong> (what your PC is for, your budget range, and who is building it), if you submitted the earlier optional quest before signing up, plus the page you signed up from.</li>
         <li><strong>Price alerts</strong>, if you set one on a price page: your email address, the part (for example RTX 5070), an optional target price, and when you confirmed and when we last emailed you. Nothing is sent until you tap the link in the confirmation email. Unconfirmed alerts are deleted after 7 days. Turning an alert off deletes it. We do not use alert emails for anything else.</li>
-        <li><strong>Public-page analytics</strong> through Vercel Web Analytics, which counts public website visits without analytics cookies. We do not load this analytics component on signup, private dashboard, order-receipt or price-alert link pages. Receipt URLs can contain a Stripe session reference; those pages also use no-referrer and no-store responses.</li>
+        <li><strong>Public-page analytics</strong> through Vercel Web Analytics, which counts public website visits without analytics cookies. It also counts clicks on store links, recording only the store, the kind of page and the order lane, never the product, price, link or who clicked. We do not load this analytics component on signup, private dashboard, order-receipt or price-alert link pages. Receipt URLs can contain a Stripe session reference; those pages also use no-referrer and no-store responses.</li>
       </ul>
 
       <h2 id="orders">Orders</h2>
