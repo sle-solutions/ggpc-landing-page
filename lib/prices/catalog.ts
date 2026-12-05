@@ -163,6 +163,27 @@ export function cheapestPerStore(chip: Chip): Offer[] {
   return [...best.values()].sort((a, b) => a.price - b.price)
 }
 
+export interface StoreCount { retailer: RetailerId; count: number; percent: number }
+export interface StoreLeaderboard { total: number; rows: StoreCount[] }
+
+// How many chips each tracked store has the cheapest in-stock price for, using the store summarize picked.
+// Every tracked store gets a row, most chips first. Percents are whole numbers of the chips counted.
+export function storeLeaderboard(summaries: ChipSummary[]): StoreLeaderboard {
+  const counts = new Map<RetailerId, number>(RETAILER_IDS.map(id => [id, 0]))
+  let total = 0
+  for (const s of summaries) {
+    if (!s.cheapest?.inStock || !counts.has(s.cheapest.retailer)) continue
+    counts.set(s.cheapest.retailer, counts.get(s.cheapest.retailer)! + 1)
+    total++
+  }
+  if (!total) return { total: 0, rows: [] }
+  const rows = RETAILER_IDS.map(retailer => {
+    const count = counts.get(retailer)!
+    return { retailer, count, percent: Math.round((count / total) * 100) }
+  }).sort((a, b) => b.count - a.count)
+  return { total, rows }
+}
+
 export function dubaiDay(iso: string | number): string {
   const t = typeof iso === "number" ? iso : Date.parse(iso)
   return new Date(t + DUBAI_OFFSET_MS).toISOString().slice(0, 10)
