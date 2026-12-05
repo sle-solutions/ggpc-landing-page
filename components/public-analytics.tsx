@@ -6,6 +6,7 @@ import { track } from "@vercel/analytics"
 import {
   privateIdentityPath,
   privateReceiptPath,
+  privateAlertPath,
   allowPublicPageAnalytics,
 } from "@/lib/identity/protocol"
 import { STORE_CLICK_EVENT, storeClickFrom } from "@/lib/analytics/store-click"
@@ -33,7 +34,7 @@ function StoreClickCounter() {
 /** Authentication, private dashboard and order-receipt pages never mount a page-analytics sender. */
 export function PublicAnalytics() {
   const path = usePathname()
-  return !path || privateIdentityPath(path) || privateReceiptPath(path) ? null : (
+  return !path || privateIdentityPath(path) || privateReceiptPath(path) || privateAlertPath(path) ? null : (
     <>
       <Analytics
         beforeSend={(event) =>

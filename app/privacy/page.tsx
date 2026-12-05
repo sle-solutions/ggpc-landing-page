@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function Privacy() {
   return (
-    <DocPage title="Privacy policy" updated="November 19, 2026" sections={[
+    <DocPage title="Privacy policy" updated="December 6, 2026" sections={[
       { id: "what-we-collect", label: "What we collect" },
       { id: "orders", label: "Orders" },
       { id: "the-gg-pc-chrome-extension", label: "The GG PC Chrome extension" },
@@ -24,7 +24,8 @@ export default function Privacy() {
       <ul>
         <li><strong>Your email address</strong>, from earlier waitlist signups.</li>
         <li><strong>Your build quest answers</strong> (what your PC is for, your budget range, and who is building it), if you submitted the earlier optional quest before signing up, plus the page you signed up from.</li>
-        <li><strong>Public-page analytics</strong> through Vercel Web Analytics, which counts public website visits without analytics cookies. It also counts clicks on store links, recording only the store, the kind of page and the order lane, never the product, price, link or who clicked. We do not load this analytics component on signup, private dashboard or order-receipt pages. Receipt URLs can contain a Stripe session reference; those pages also use no-referrer and no-store responses.</li>
+        <li><strong>Price alerts</strong>, if you set one on a price page: your email address, the part (for example RTX 5070), an optional target price, and when you confirmed and when we last emailed you. Nothing is sent until you tap the link in the confirmation email. Unconfirmed alerts are deleted after 7 days. Turning an alert off deletes it. We do not use alert emails for anything else.</li>
+        <li><strong>Public-page analytics</strong> through Vercel Web Analytics, which counts public website visits without analytics cookies. It also counts clicks on store links, recording only the store, the kind of page and the order lane, never the product, price, link or who clicked. We do not load this analytics component on signup, private dashboard, order-receipt or price-alert link pages. Receipt URLs can contain a Stripe session reference; those pages also use no-referrer and no-store responses.</li>
       </ul>
 
       <h2 id="orders">Orders</h2>
@@ -100,7 +101,8 @@ export default function Privacy() {
         <li><strong>Google Sheets</strong> may hold a private copy of waitlist signups and orders that only the GG PC team can open, and Google email sends us order alerts.</li>
         <li><strong>Stripe</strong> takes card payments for orders and shares the name, email, phone and delivery address you enter at checkout.</li>
         <li><strong>Vercel</strong> hosts the site, identity proxy and private dashboard, and provides public-page analytics outside signup and admin pages.</li>
-        <li><strong>Railway</strong> hosts the GG PC price and account service and its database, which process extension product submissions, technical reports, account details, provider identity bindings, password and recovery hashes, short-lived sign-in/admin sessions, accepted policy versions, optional feature-event records, saved build snapshots and retry receipts. It also hosts Gigi and its database.</li>
+        <li><strong>Railway</strong> hosts the GG PC price and account service and its database, which process extension product submissions, technical reports, account details, price alerts, provider identity bindings, password and recovery hashes, short-lived sign-in/admin sessions, accepted policy versions, optional feature-event records, saved build snapshots and retry receipts. It also hosts Gigi and its database.</li>
+        <li><strong>Resend</strong> sends price-alert emails (confirmation and price-drop emails) for us. Open and click tracking are off.</li>
         <li><strong>Anthropic</strong> writes Gigi's replies from recent server messages (Claude API, not used for training).</li>
         <li><strong>Google and Discord</strong> authenticate you when you explicitly choose their sign-in method. Discord also hosts the community server where Gigi runs and supplies its public member count. Opening an ordinary GG PC page does not sign you in to either provider.</li>
       </ul>

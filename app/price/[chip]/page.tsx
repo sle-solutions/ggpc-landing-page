@@ -4,6 +4,8 @@ import { notFound } from "next/navigation"
 import { GuideSection, GuideShell } from "@/components/guide-shell"
 import { InstallButton } from "@/components/install-button"
 import { Glyph } from "@/components/pixel"
+import { PriceAlertForm } from "@/components/price-alert-form"
+import { apiBase } from "@/lib/order/quote"
 import { aed, ChipList, OfferTable, PriceChart, shortDate, unit, verdictText } from "@/components/price-page"
 import { RETAILER_NAMES } from "@/lib/order/types"
 import { cheapestPerStore, chipPath, dubaiDay, fetchChip, fetchHistory, slugFromParam, summarize, verdict } from "@/lib/prices/catalog"
@@ -122,7 +124,9 @@ export default async function ChipPricePage({ params }: { params: Promise<{ chip
 
       <section className="guide-next frame" aria-labelledby="track-title">
         <h2 id="track-title">Get pinged when it drops</h2>
-        <p>The GG PC Chrome extension tracks {chip.name} prices across UAE stores and shows the cheapest one while you shop.</p>
+        <p>Leave your email and we send one email when the cheapest in-stock {chip.name} in the UAE drops. No account, no extension.</p>
+        <PriceAlertForm apiUrl={apiBase()} category={chip.category} chip={chip.slug} name={chip.name} current={best.price} />
+        <p>Shopping right now? The GG PC Chrome extension shows the cheapest UAE store while you browse.</p>
         <div className="guide-next-actions">
           <InstallButton />
           <Link className="btn btn-ghost" href="/builder">Open the builder<Glyph name="arrowRight" size={16} /></Link>
