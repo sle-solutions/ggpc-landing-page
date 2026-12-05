@@ -24,7 +24,7 @@ export default function Privacy() {
       <ul>
         <li><strong>Your email address</strong>, from earlier waitlist signups.</li>
         <li><strong>Your build quest answers</strong> (what your PC is for, your budget range, and who is building it), if you submitted the earlier optional quest before signing up, plus the page you signed up from.</li>
-        <li><strong>Public-page analytics</strong> through Vercel Web Analytics, which counts public website visits without analytics cookies. We do not load this analytics component on signup, private dashboard or order-receipt pages. Receipt URLs can contain a Stripe session reference; those pages also use no-referrer and no-store responses.</li>
+        <li><strong>Public-page analytics</strong> through Vercel Web Analytics, which counts public website visits without analytics cookies. It also counts clicks on store links, recording only the store, the kind of page and the order lane, never the product, price, link or who clicked. We do not load this analytics component on signup, private dashboard or order-receipt pages. Receipt URLs can contain a Stripe session reference; those pages also use no-referrer and no-store responses.</li>
       </ul>
 
       <h2 id="orders">Orders</h2>
