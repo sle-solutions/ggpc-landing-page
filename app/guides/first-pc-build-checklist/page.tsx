@@ -5,11 +5,11 @@ import { GuideChecklist, BackToGuides, GuideNext, GuideSection, GuideShell, type
 
 const site = "https://www.ggpc.app"
 const url = `${site}/guides/first-pc-build-checklist`
-const headline = "First PC build checklist: what to buy first and what to check (2026)"
+const headline = "First PC build checklist: 11 steps to first boot"
 
 export const metadata: Metadata = {
   title: `${headline} | GG PC`,
-  description: "A plain English first PC build checklist: what to decide and buy first, what to check for each part, the order to assemble in and what to do at first boot.",
+  description: "11 steps for your first gaming PC: what to buy first, part checks, 16 vs 32GB RAM, assembly order, first boot checks and a UAE before you pay list.",
   alternates: { canonical: "/guides/first-pc-build-checklist" },
 }
 
@@ -20,7 +20,7 @@ const jsonLd = {
       "@type": "Article",
       "@id": `${url}#article`,
       headline,
-      description: "A plain English checklist for a first gaming PC build: what to buy first, what to check for each part, assembly order and first boot checks.",
+      description: "11 steps for your first gaming PC: what to buy first, part checks, 16 vs 32GB RAM, assembly order, first boot checks and a UAE before you pay list.",
       datePublished: "2026-10-17",
       dateModified: "2026-10-21",
       inLanguage: "en-AE",
