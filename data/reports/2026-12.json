@@ -1,0 +1,473 @@
+{
+  "date": "2026-12-11",
+  "generatedAt": "2026-12-10T20:06:39.701Z",
+  "coverage": {
+    "chips": 128,
+    "multiStoreChips": 64,
+    "listings": 607,
+    "firstHistoryDate": "2026-11-05",
+    "checkedFrom": "2026-12-04",
+    "checkedTo": "2026-12-10",
+    "byStore": [
+      {
+        "store": "amazon_ae",
+        "listings": 237,
+        "latestCheck": "2026-12-10"
+      },
+      {
+        "store": "noon",
+        "listings": 135,
+        "latestCheck": "2026-12-05"
+      },
+      {
+        "store": "microless",
+        "listings": 84,
+        "latestCheck": "2026-12-10"
+      },
+      {
+        "store": "gear_up",
+        "listings": 103,
+        "latestCheck": "2026-12-10"
+      },
+      {
+        "store": "gcc_gamers",
+        "listings": 48,
+        "latestCheck": "2026-12-10"
+      }
+    ]
+  },
+  "cheapest": {
+    "all": {
+      "chips": 64,
+      "stores": [
+        {
+          "store": "amazon_ae",
+          "count": 40,
+          "pct": 63
+        },
+        {
+          "store": "noon",
+          "count": 15,
+          "pct": 23
+        },
+        {
+          "store": "microless",
+          "count": 5,
+          "pct": 8
+        },
+        {
+          "store": "gear_up",
+          "count": 4,
+          "pct": 6
+        },
+        {
+          "store": "gcc_gamers",
+          "count": 1,
+          "pct": 2
+        }
+      ]
+    },
+    "GPU": {
+      "chips": 27,
+      "stores": [
+        {
+          "store": "noon",
+          "count": 13,
+          "pct": 48
+        },
+        {
+          "store": "amazon_ae",
+          "count": 11,
+          "pct": 41
+        },
+        {
+          "store": "microless",
+          "count": 2,
+          "pct": 7
+        },
+        {
+          "store": "gear_up",
+          "count": 1,
+          "pct": 4
+        },
+        {
+          "store": "gcc_gamers",
+          "count": 0,
+          "pct": 0
+        }
+      ]
+    },
+    "CPU": {
+      "chips": 37,
+      "stores": [
+        {
+          "store": "amazon_ae",
+          "count": 29,
+          "pct": 78
+        },
+        {
+          "store": "microless",
+          "count": 3,
+          "pct": 8
+        },
+        {
+          "store": "gear_up",
+          "count": 3,
+          "pct": 8
+        },
+        {
+          "store": "noon",
+          "count": 2,
+          "pct": 5
+        },
+        {
+          "store": "gcc_gamers",
+          "count": 1,
+          "pct": 3
+        }
+      ]
+    }
+  },
+  "gaps": {
+    "chips": 64,
+    "medianAed": 251.03,
+    "medianPct": 20.81,
+    "top": [
+      {
+        "slug": "rtx-5090",
+        "chip": "RTX 5090",
+        "category": "GPU",
+        "low": {
+          "store": "noon",
+          "price": 29999,
+          "name": "ZOTAC GAMING GeForce ZOTAC RTX 5090 AMP EXTREME INIFINTY 32GB | 288-1N761-A00Z6",
+          "lastChecked": "2026-12-05T19:28:23.978Z"
+        },
+        "high": {
+          "store": "gear_up",
+          "price": 36202,
+          "name": "GIGABYTE GeForce RTX 5090 WINDFORCE OC 32GB Graphics Card",
+          "lastChecked": "2026-12-05T19:28:27.664Z"
+        },
+        "stores": 5,
+        "gap": 6203,
+        "gapPct": 20.68
+      },
+      {
+        "slug": "rtx-5080",
+        "chip": "RTX 5080",
+        "category": "GPU",
+        "low": {
+          "store": "noon",
+          "price": 7399,
+          "name": "ASUS PRIME GeForce RTX 5080 Graphics Card, 16GB GDDR7, DLSS 4 - 90YV0LX1-M0NA00",
+          "lastChecked": "2026-12-05T19:27:42.187Z"
+        },
+        "high": {
+          "store": "gcc_gamers",
+          "price": 9989,
+          "name": "ASUS PRIME GeForce RTX 5080 Graphics Card, 16GB GDDR7, DLSS 4 - 90YV0LX1-M0NA00",
+          "lastChecked": "2026-12-05T19:28:23.217Z"
+        },
+        "stores": 5,
+        "gap": 2590,
+        "gapPct": 35
+      },
+      {
+        "slug": "rx-6900-xt",
+        "chip": "RX 6900 XT",
+        "category": "GPU",
+        "low": {
+          "store": "amazon_ae",
+          "price": 4940.39,
+          "name": "XFX Speedster MERC319 AMD Radeon RX 6900 XT Black Gaming Graphics Card with 16GB GDDR6, HDMI 2,1, 2xDP, USB...",
+          "lastChecked": "2026-12-05T19:28:15.670Z"
+        },
+        "high": {
+          "store": "noon",
+          "price": 6499,
+          "name": "Sapphire Radeon RX 6900 XT Nitro+ Special Edition - Radeon RX 6900 XT, 16GB GDDR6, 256Bit, PCI-Express 4.0,...",
+          "lastChecked": "2026-12-05T19:28:11.327Z"
+        },
+        "stores": 2,
+        "gap": 1558.61,
+        "gapPct": 31.55
+      },
+      {
+        "slug": "rx-6700-xt",
+        "chip": "RX 6700 XT",
+        "category": "GPU",
+        "low": {
+          "store": "noon",
+          "price": 2200,
+          "name": "XFX Speedster SWFT309 AMD Radeon RX 6700 XT CORE Gaming Graphics Card with 12GB GDDR6 HDMI 3xDP, AMD RDNA 2...",
+          "lastChecked": "2026-12-05T19:28:14.176Z"
+        },
+        "high": {
+          "store": "amazon_ae",
+          "price": 3626.54,
+          "name": "Sapphire 11306-02-20G Pulse AMD Radeon RX 6700 XT Gaming Graphics Card with 12GB GDDR6, AMD RDNA 2",
+          "lastChecked": "2026-12-05T19:28:10.122Z"
+        },
+        "stores": 2,
+        "gap": 1426.54,
+        "gapPct": 64.84
+      },
+      {
+        "slug": "rx-9060-xt-16gb",
+        "chip": "RX 9060 XT 16GB",
+        "category": "GPU",
+        "low": {
+          "store": "noon",
+          "price": 2522.95,
+          "name": "ASRock Radeon RX 9060 XT Challenger 16GB OC Graphics Card - High-Performance Gaming Solution",
+          "lastChecked": "2026-12-05T19:28:35.295Z"
+        },
+        "high": {
+          "store": "gear_up",
+          "price": 3436,
+          "name": "Sapphire PURE AMD Radeon RX 9060 XT Graphics Card, 16GB GDDR6 128-Bit Memory, 3290 MHz Boost Clock, 2048 St...",
+          "lastChecked": "2026-12-05T19:28:34.219Z"
+        },
+        "stores": 4,
+        "gap": 913.05,
+        "gapPct": 36.19
+      },
+      {
+        "slug": "ryzen-7-5700x",
+        "chip": "Ryzen 7 5700X",
+        "category": "CPU",
+        "low": {
+          "store": "amazon_ae",
+          "price": 612.52,
+          "name": "AMD Ryzen 7 5700X Desktop Processor (8-core/16-thread, 36 MB cache, up to 4.6 GHz max boost)",
+          "lastChecked": "2026-12-10T12:06:15.673Z"
+        },
+        "high": {
+          "store": "noon",
+          "price": 1492.13,
+          "name": "AMD Ryzen 7 5700X 3.4GHz Boxed CPU Without Cooler 8-Core 16-Thread Socket AM4 Up To 4.6GHz Boost For Deskto...",
+          "lastChecked": "2026-12-05T19:27:15.520Z"
+        },
+        "stores": 3,
+        "gap": 879.61,
+        "gapPct": 143.61
+      },
+      {
+        "slug": "rx-9070-xt",
+        "chip": "RX 9070 XT",
+        "category": "GPU",
+        "low": {
+          "store": "noon",
+          "price": 3799,
+          "name": "PowerColor Hellhound AMD Radeon RX 9070 XT 16GB GDDR6",
+          "lastChecked": "2026-12-05T19:27:59.356Z"
+        },
+        "high": {
+          "store": "gear_up",
+          "price": 4587,
+          "name": "ASUS PRIME RX 9070 XT/Gaming/OC/16GB/GDDR6",
+          "lastChecked": "2026-12-10T18:03:35.058Z"
+        },
+        "stores": 5,
+        "gap": 788,
+        "gapPct": 20.74
+      },
+      {
+        "slug": "rx-7800-xt",
+        "chip": "RX 7800 XT",
+        "category": "GPU",
+        "low": {
+          "store": "amazon_ae",
+          "price": 2425,
+          "name": "PowerColor Graphics card Radeon RX 7800 XT Hellhound 16GB OC GDDR6",
+          "lastChecked": "2026-12-05T19:28:04.440Z"
+        },
+        "high": {
+          "store": "noon",
+          "price": 3200,
+          "name": "Sapphire 11330-01-20G Nitro+ AMD Radeon RX 7800 XT Gaming Graphics Card with 16GB GDDR6, AMD RDNA 3",
+          "lastChecked": "2026-12-05T19:28:04.200Z"
+        },
+        "stores": 2,
+        "gap": 775,
+        "gapPct": 31.96
+      },
+      {
+        "slug": "rtx-5070",
+        "chip": "RTX 5070",
+        "category": "GPU",
+        "low": {
+          "store": "noon",
+          "price": 3399,
+          "name": "ASUS DUAL RTX 5070 Graphics Card - 12GB GDDR7, 2572 MHz OC, DisplayPort 2.1b, HDMI 2.1b",
+          "lastChecked": "2026-12-05T19:27:40.330Z"
+        },
+        "high": {
+          "store": "microless",
+          "price": 4149,
+          "name": "GIGABYTE GeForce RTX™ 5070 WINDFORCE OC SFF 12G Graphics Card - NVIDIA Blackwell Architecture, DLSS 4, 12GB...",
+          "lastChecked": "2026-12-06T12:03:00.455Z"
+        },
+        "stores": 4,
+        "gap": 750,
+        "gapPct": 22.07
+      },
+      {
+        "slug": "rx-6650-xt",
+        "chip": "RX 6650 XT",
+        "category": "GPU",
+        "low": {
+          "store": "noon",
+          "price": 1100,
+          "name": "PowerColor Fighter AMD Radeon RX 6650 XT Graphics Card with 8GB GDDR6 Memory",
+          "lastChecked": "2026-12-05T19:28:04.072Z"
+        },
+        "high": {
+          "store": "amazon_ae",
+          "price": 1850,
+          "name": "MSI Radeon RX 6650 XT MECH 2X 8G OC Gaming Graphics Card 8GB GDDR6, 2669 MHz, PCI Express 4 x 8, 128 bit, 3...",
+          "lastChecked": "2026-12-05T19:28:10.004Z"
+        },
+        "stores": 3,
+        "gap": 750,
+        "gapPct": 68.18
+      }
+    ]
+  },
+  "movers": {
+    "compared": 396,
+    "changed": 277,
+    "leftOut": 12,
+    "drops": [
+      {
+        "slug": "rtx-5090",
+        "chip": "RTX 5090",
+        "name": "ASUS ROG Astral GeForce RTX 5090 OC Edition Graphics Card, 32GB GDDR7 512-Bit Memory, 2580 MHz Boost Clock,...",
+        "store": "gcc_gamers",
+        "from": 34500,
+        "fromDate": "2026-11-12",
+        "to": 33000,
+        "checkedDate": "2026-12-05",
+        "change": -1500,
+        "changePct": -4.35
+      },
+      {
+        "slug": "rtx-5090",
+        "chip": "RTX 5090",
+        "name": "ASUS ROG Astral GeForce RTX 5090 OC White Graphics Card, 32GB GDDR7, DLSS 4 - 90YV0LWA-M0NA00",
+        "store": "gcc_gamers",
+        "from": 40000,
+        "fromDate": "2026-11-13",
+        "to": 38500,
+        "checkedDate": "2026-12-05",
+        "change": -1500,
+        "changePct": -3.75
+      },
+      {
+        "slug": "rx-9070-xt",
+        "chip": "RX 9070 XT",
+        "name": "Sapphire NITRO+ AMD Radeon RX 9070 XT GPU: 16GB/256 bit DDR6 Memory, Boost Clock Up to 3060 MHz, Game Clock...",
+        "store": "amazon_ae",
+        "from": 5419.4,
+        "fromDate": "2026-11-15",
+        "to": 4073.59,
+        "checkedDate": "2026-12-05",
+        "change": -1345.81,
+        "changePct": -24.83
+      },
+      {
+        "slug": "rx-9070-xt",
+        "chip": "RX 9070 XT",
+        "name": "PowerColor Radeon RX 9070 XT Reaper (16GB GDDR6/PCI Express 5.0/2970MHz/20000MHz)",
+        "store": "noon",
+        "from": 4868.29,
+        "fromDate": "2026-11-15",
+        "to": 3999,
+        "checkedDate": "2026-12-05",
+        "change": -869.29,
+        "changePct": -17.86
+      },
+      {
+        "slug": "rx-9070-xt",
+        "chip": "RX 9070 XT",
+        "name": "PowerColor Hellhound AMD Radeon RX 9070 XT 16GB GDDR6",
+        "store": "noon",
+        "from": 4605,
+        "fromDate": "2026-11-15",
+        "to": 3799,
+        "checkedDate": "2026-12-05",
+        "change": -806,
+        "changePct": -17.5
+      }
+    ],
+    "rises": [
+      {
+        "slug": "rtx-5090",
+        "chip": "RTX 5090",
+        "name": "GIGABYTE AORUS GeForce RTX 5090 STEALTH ICE 32GB GDDR7 Graphics Card",
+        "store": "gear_up",
+        "from": 35360,
+        "fromDate": "2026-11-13",
+        "to": 37896,
+        "checkedDate": "2026-12-05",
+        "change": 2536,
+        "changePct": 7.17
+      },
+      {
+        "slug": "rtx-5070-ti",
+        "chip": "RTX 5070 Ti",
+        "name": "GIGABYTE GeForce RTX 5070 Ti EAGLE ICE SFF/OC/16GB/GDDR7",
+        "store": "gear_up",
+        "from": 6026,
+        "fromDate": "2026-11-10",
+        "to": 7682,
+        "checkedDate": "2026-12-10",
+        "change": 1656,
+        "changePct": 27.48
+      },
+      {
+        "slug": "rtx-5070-ti",
+        "chip": "RTX 5070 Ti",
+        "name": "GIGABYTE GeForce RTX 5070 Ti GAMING OC Graphics Card, 16GB GDDR7, DLSS 4 - GV-N507TGAMINGOC-16GD",
+        "store": "gear_up",
+        "from": 6297,
+        "fromDate": "2026-11-10",
+        "to": 7476,
+        "checkedDate": "2026-12-10",
+        "change": 1179,
+        "changePct": 18.72
+      },
+      {
+        "slug": "rtx-5070-ti",
+        "chip": "RTX 5070 Ti",
+        "name": "ZOTAC Gaming GeForce RTX 5070 Ti Solid SFF OC 16GB GDDR7 Graphics Board ZT-B50710J3-10P VD9132",
+        "store": "amazon_ae",
+        "from": 5950.01,
+        "fromDate": "2026-11-17",
+        "to": 7000,
+        "checkedDate": "2026-12-05",
+        "change": 1049.99,
+        "changePct": 17.65
+      },
+      {
+        "slug": "rtx-5070-ti",
+        "chip": "RTX 5070 Ti",
+        "name": "PNY GeForce RTX™ 5070Ti 16GB ARGB OC Triple Fan Graphics Card DLSS 4",
+        "store": "amazon_ae",
+        "from": 5549,
+        "fromDate": "2026-11-13",
+        "to": 6499,
+        "checkedDate": "2026-12-05",
+        "change": 950,
+        "changePct": 17.12
+      }
+    ]
+  },
+  "findings": [
+    "In GG PC's December 11, 2026 snapshot of UAE stores, the median gap between the cheapest and priciest store for the same graphics or processor chip was AED 251.03 (21%), across 64 chips in stock at two or more stores.",
+    "In GG PC's December 11, 2026 snapshot of UAE stores, noon had the lowest price for 13 of 27 graphics chips (48%) and Amazon.ae had it for 29 of 37 processors (78%), counting chips sold by two or more stores.",
+    "In GG PC's December 11, 2026 snapshot of UAE stores, the widest gap was on the RTX 5090: the cheapest card or version was AED 29,999 at noon and AED 36,202 at Gear-Up, a difference of AED 6,203 between listings that can be different models.",
+    "In GG PC's December 11, 2026 snapshot of UAE stores, the largest like-for-like drop we trust was AED 1,500 on one RTX 5090 listing at GCC Gamers, from AED 34,500 on November 12, 2026 to AED 33,000 when last checked on December 5, 2026."
+  ]
+}
