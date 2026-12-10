@@ -61,6 +61,11 @@ export function storeGaps(chips: Chip[]): Gap[] {
   }).sort((a, b) => b.gap - a.gap || a.slug.localeCompare(b.slug))
 }
 
+// Two different prices from one check means the listing mixes two products or sellers.
+function twoPricesAtOnce(points: HistoryPoint[]): boolean {
+  return points.some((p, i) => i > 0 && Date.parse(p.recordedAt) - Date.parse(points[i - 1].recordedAt) < 10 * 60_000 && Number(p.price) !== Number(points[i - 1].price))
+}
+
 // Same card at the same store only: its first recorded price (at least 14 days old) against its price now.
 export function movers(chips: Chip[], histories: Histories, now: number): PriceReport["movers"] {
   const cutoff = now - BASELINE_MIN_AGE_DAYS * 86_400_000
@@ -68,16 +73,17 @@ export function movers(chips: Chip[], histories: Histories, now: number): PriceR
   let compared = 0, leftOut = 0
   for (const chip of chips) {
     for (const o of chip.offers) {
-      const first = (histories[o.componentId] ?? [])
+      const points = (histories[o.componentId] ?? [])
         .filter(p => p.store?.name === o.retailer && Number.isFinite(Date.parse(p.recordedAt)))
-        .sort((a, b) => Date.parse(a.recordedAt) - Date.parse(b.recordedAt))[0]
+        .sort((a, b) => Date.parse(a.recordedAt) - Date.parse(b.recordedAt))
+      const first = points[0]
       if (!first || !first.inStock || Date.parse(first.recordedAt) > cutoff) continue
       const from = round(Number(first.price))
       if (!(from > 0)) continue
       compared++
       const change = round(o.price - from)
       if (Math.abs(change) < 1) continue
-      if (!withinBand(from, chip.mid) || Math.abs(change / from) > MAX_MOVE) { leftOut++; continue }
+      if (twoPricesAtOnce(points) || !withinBand(from, chip.mid) || Math.abs(change / from) > MAX_MOVE) { leftOut++; continue }
       found.push({ slug: chip.slug, chip: chip.name, name: plainDashes(o.name), store: o.retailer, from, fromDate: dubaiDay(first.recordedAt), to: o.price, checkedDate: dubaiDay(o.lastChecked), change, changePct: round((change / from) * 100) })
     }
   }
@@ -91,7 +97,14 @@ function findings(r: Omit<PriceReport, "findings">): string[] {
   const { gaps, cheapest } = r
   if (gaps.chips) out.push(`${asOf}, the median gap between the cheapest and priciest store for the same graphics or processor chip was ${money(gaps.medianAed)} (${Math.round(gaps.medianPct)}%), across ${gaps.chips} chips in stock at two or more stores.`)
   const gpu = cheapest.GPU.stores[0], cpu = cheapest.CPU.stores[0]
-  if (gpu?.count && cpu?.count) out.push(`${asOf}, ${RETAILER_NAMES[gpu.store]} had the lowest price for ${gpu.count} of ${cheapest.GPU.chips} graphics chips (${gpu.pct}%) and ${RETAILER_NAMES[cpu.store]} had it for ${cpu.count} of ${cheapest.CPU.chips} processors (${cpu.pct}%), counting chips sold by two or more stores.`)
+  if (gpu?.count && cpu?.count) {
+    const leaders = (w: StoreWins) => w.stores.filter(s => s.count === w.stores[0].count).map(s => RETAILER_NAMES[s.store]).join(" and ")
+    const part = (w: StoreWins, noun: string) => {
+      const top = w.stores[0], tied = w.stores.filter(s => s.count === top.count).length > 1
+      return `${leaders(w)} ${tied ? "tied for" : "had"} the lowest price most often for ${noun} (${tied ? "each on " : ""}${top.count} of ${w.chips}, ${top.pct}%)`
+    }
+    out.push(`${asOf}, ${part(cheapest.GPU, "graphics chips")}, while ${part(cheapest.CPU, "processors")}, counting chips sold by two or more stores.`)
+  }
   const g = gaps.top[0]
   if (g) out.push(`${asOf}, the widest gap was on the ${g.chip}: the cheapest card or version was ${money(g.low.price)} at ${RETAILER_NAMES[g.low.store]} and ${money(g.high.price)} at ${RETAILER_NAMES[g.high.store]}, a difference of ${money(g.gap)} between listings that can be different models.`)
   const d = r.movers.drops[0]

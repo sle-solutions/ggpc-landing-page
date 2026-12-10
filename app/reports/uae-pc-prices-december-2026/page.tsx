@@ -141,7 +141,7 @@ export default function UaePriceReport() {
           <p>Each row is one listing at one store, in stock both times: the first price we recorded for it, at least 14 days before this report, against its latest price. The start dates differ and are shown on each row.</p>
           {movers.drops.length ? (<><h3>Biggest drops</h3><MoverTable rows={movers.drops} caption="Biggest like-for-like price drops" word="Down" /></>) : null}
           {movers.rises.length ? (<><h3>Biggest rises</h3><MoverTable rows={movers.rises} caption="Biggest like-for-like price rises" word="Up" /></>) : null}
-          <p className="price-note">We compared {movers.compared} listings and {movers.changed} had changed. We left out {movers.leftOut} of those because the price moved more than {MAX_MOVE * 100}% or started far from the usual price for that chip, which is more often a different seller or a bad listing than a real change.</p>
+          <p className="price-note">We compared {movers.compared} listings and {movers.changed} had changed. We left out {movers.leftOut} of those because the price moved more than {MAX_MOVE * 100}%, started far from the usual price for that chip, or the listing showed two different prices in a single check. Each of these is more often a different seller or a bad listing than a real change.</p>
         </GuideSection>
       ) : null}
 

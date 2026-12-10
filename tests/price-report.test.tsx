@@ -30,14 +30,16 @@ test("movers are like-for-like, at least 14 days old, in stock both times and no
     card("rise", "rtx-5070", [price("microless", 3300)]),
     card("jump", "rtx-5070", [price("gear_up", 4500)]),
     card("young", "rtx-5070", [price("gcc_gamers", 3000)]),
+    card("flip", "rtx-5070", [price("noon", 3100)]),
   ], {
     drop: [point("noon", 3200, "2026-11-10T08:00:00Z"), point("noon", 2900, "2026-12-09T08:00:00Z"), point("amazon_ae", 3500, "2026-11-10T08:00:00Z", false)],
     rise: [point("microless", 3000, "2026-11-12T08:00:00Z")],
     jump: [point("gear_up", 3000, "2026-11-12T08:00:00Z")],
     young: [point("gcc_gamers", 3500, "2026-12-01T08:00:00Z")],
+    flip: [point("noon", 3000, "2026-11-12T08:00:00Z"), point("noon", 3400, "2026-12-09T08:00:00Z"), point("noon", 3100, "2026-12-09T08:00:30Z")],
   }, now)
   assert.deepEqual(report.movers.drops.map(m => [m.store, m.change, m.fromDate]), [["noon", -300, "2026-11-10"]])
   assert.deepEqual(report.movers.rises.map(m => [m.store, m.change]), [["microless", 300]])
-  assert.equal(report.movers.compared, 3)
-  assert.equal(report.movers.leftOut, 1)
+  assert.equal(report.movers.compared, 4)
+  assert.equal(report.movers.leftOut, 2)
 })
