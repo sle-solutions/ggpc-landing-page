@@ -1,6 +1,6 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
-import { cheapestPerStore, chipName, chipBrand, chipPath, dailyLows, groupChips, MAX_OFFER_AGE_MS, slugFromParam, summarize, verdict } from "../lib/prices/catalog"
+import { cheapestPerStore, chipName, chipBrand, chipPath, dailyLows, groupChips, MAX_OFFER_AGE_MS, slugFromParam, storeLeaderboard, summarize, verdict } from "../lib/prices/catalog"
 
 const now = Date.parse("2026-11-28T12:00:00Z")
 const recent = new Date(now - 3600_000).toISOString()
@@ -102,4 +102,31 @@ test("history points outside half to double the median never set the low", () =>
   ], { price: 1650, day: "2026-11-28" }, 1700)
   assert.deepEqual(h.low, { day: "2026-11-22", price: 1600 })
   assert.equal(h.days.length, 2)
+})
+
+test("store leaderboard counts each chip once, for the store summarize picked", () => {
+  const chips = groupChips("GPU", [
+    comp("a", "gpu:rtx-5070:asus:x", [price("noon", 3300), price("amazon_ae", 3300), price("microless", 3500)]),
+    comp("b", "gpu:rtx-5060:asus:x", [price("noon", 1300), price("microless", 1400)]),
+    comp("c", "gpu:rtx-5080:asus:x", [price("microless", 4000, { inStock: false }), price("amazon_ae", 4500)]),
+  ], now).map(summarize)
+  const board = storeLeaderboard(chips)
+  assert.equal(board.total, 3)
+  assert.equal(board.rows.length, 5)
+  const byStore = Object.fromEntries(board.rows.map(r => [r.retailer, r]))
+  const tieWinner = chips.find(c => c.slug === "rtx-5070")!.cheapest.retailer
+  assert.equal(board.rows.reduce((n, r) => n + r.count, 0), 3)
+  assert.equal(byStore[tieWinner].count >= 1, true)
+  assert.equal(byStore.microless.count, 0)
+  assert.equal(byStore.amazon_ae.count + byStore.noon.count, 3)
+  assert.deepEqual(board.rows.map(r => r.count), [...board.rows.map(r => r.count)].sort((a, b) => b - a))
+  assert.equal(board.rows[0].percent, 67)
+})
+
+test("store leaderboard is empty without in-stock data", () => {
+  assert.deepEqual(storeLeaderboard([]), { total: 0, rows: [] })
+  const [chip] = groupChips("GPU", [comp("a", "gpu:rtx-5070:asus:x", [price("noon", 3300)])], now).map(summarize)
+  assert.deepEqual(storeLeaderboard([{ ...chip, cheapest: { ...chip.cheapest, inStock: false } }]), { total: 0, rows: [] })
+  const one = storeLeaderboard([chip])
+  assert.deepEqual(one.rows[0], { retailer: "noon", count: 1, percent: 100 })
 })
