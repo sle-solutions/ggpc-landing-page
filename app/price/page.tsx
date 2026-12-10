@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 import { GuideSection, GuideShell } from "@/components/guide-shell"
 import { ChipList } from "@/components/price-page"
 import { RETAILER_NAMES } from "@/lib/order/types"
@@ -78,6 +79,7 @@ export default async function PriceHub() {
       </GuideSection>
       <GuideSection id="cpus" marker={String(2 + n)} title={`Processors (${cpus.length})`}>
         <ChipList chips={cpus} label="Processor prices" />
+        <p><Link className="text-link" href="/reports/uae-pc-prices-december-2026">Read the December 2026 UAE price report</Link></p>
       </GuideSection>
     </GuideShell>
   )

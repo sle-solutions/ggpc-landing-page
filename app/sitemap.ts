@@ -16,6 +16,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     { url: "https://www.ggpc.app/price", lastModified: now, changeFrequency: "daily", priority: 0.9 },
     ...prices,
+    { url: "https://www.ggpc.app/reports/uae-pc-prices-december-2026", lastModified: new Date("2026-12-11"), changeFrequency: "yearly", priority: 0.8 },
     { url: "https://www.ggpc.app/gaming-pc", lastModified: now, changeFrequency: "daily", priority: 0.9 },
     ...BUDGET_PAGES.map(b => ({ url: `https://www.ggpc.app${budgetPath(b)}`, lastModified: now, changeFrequency: "daily" as const, priority: 0.8 })),
     { url: "https://www.ggpc.app", lastModified, changeFrequency: "weekly", priority: 1 },
